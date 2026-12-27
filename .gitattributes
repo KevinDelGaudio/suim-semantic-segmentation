@@ -1,0 +1,9 @@
+* text=auto
+*.csv -text
+*.yaml -text
+*.ipynb -text
+*.npy binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.tfevents.* binary

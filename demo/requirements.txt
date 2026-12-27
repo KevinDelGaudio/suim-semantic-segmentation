@@ -1,0 +1,31 @@
+# SUIM project: local environment (Python 3.10–3.12)
+#
+# Install PyTorch FIRST, separately, so pip picks the right build:
+#
+#   CPU only (enough for the Streamlit demo and all plotting):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
+#   NVIDIA GPU (CUDA 12.4):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#
+# Then:  pip install -r requirements.txt
+
+# training & modelling 
+lightning>=2.2
+torchmetrics>=1.4
+segmentation-models-pytorch>=0.4
+
+# data & augmentation
+albumentations>=2.0
+opencv-python>=4.9
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+
+# plotting 
+matplotlib>=3.8
+seaborn>=0.13
+
+# demo
+streamlit>=1.35
+

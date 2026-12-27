@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Model checkpoints (hosted on Google Drive, too large for GitHub)
+checkpoints/
+*.ckpt
+
+# SUIM dataset (downloaded from Kaggle by the notebooks)
+suim_data/
+*.zip
+
+# Secrets
+.env
+kaggle.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
