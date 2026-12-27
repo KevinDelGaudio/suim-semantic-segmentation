@@ -2,8 +2,6 @@
 
 Pixel-wise segmentation of underwater scenes into 8 classes on the [SUIM dataset](https://arxiv.org/abs/2004.01241), built with PyTorch Lightning. The project compares a U-Net and a SUIM-Net, both implemented from scratch, with a U-Net using an ImageNet-pretrained ResNet-50 encoder. It also includes a Streamlit demo.
 
-Developed by Kevin Del Gaudio for the course *Advanced Computational Techniques for Big Imaging and Signal Data*. The [presentation slides](SUIM_project_presentation.pdf) summarise the whole project.
-
 ![Prediction on a test image](docs/images/prediction_reef.png)
 
 ## Results
