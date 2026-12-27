@@ -9,8 +9,11 @@ import segmentation_models_pytorch as smp
 
 import utils
 
-CKPT_PATH = os.path.join("checkpoints", os.listdir("checkpoints")[0])
-SAMPLES_DIR = "samples"
+DEMO_DIR = os.path.dirname(os.path.abspath(__file__))
+CKPT_DIR = os.path.join(DEMO_DIR, "checkpoints")
+SAMPLES_DIR = os.path.join(DEMO_DIR, "samples")
+# Weights of the final model (seed 42, half precision), used when there is no local checkpoint
+WEIGHTS_PATH = os.path.join(DEMO_DIR, "weights", "unet_resnet50_suim.pth")
 IMG_H, IMG_W = 256, 320   
 
 st.set_page_config(page_title="SUIM Segmentation", layout="wide")
@@ -20,8 +23,13 @@ st.set_page_config(page_title="SUIM Segmentation", layout="wide")
 def load_model():
     net = smp.Unet(encoder_name="resnet50", encoder_weights=None,
                    in_channels=utils.IN_CHANNELS, classes=utils.NUM_CLASSES)
-    model = utils.LitSegModel.load_from_checkpoint(CKPT_PATH, model=net, map_location="cpu")
-    return model.eval()
+    ckpts = [f for f in os.listdir(CKPT_DIR) if f.endswith(".ckpt")] if os.path.isdir(CKPT_DIR) else []
+    if ckpts:
+        model = utils.LitSegModel.load_from_checkpoint(os.path.join(CKPT_DIR, ckpts[0]),
+                                                       model=net, map_location="cpu")
+        return model.eval()
+    net.load_state_dict(torch.load(WEIGHTS_PATH, map_location="cpu", weights_only=True))
+    return net.eval()
 
 
 st.title("Semantic Segmentation of Underwater Imagery")

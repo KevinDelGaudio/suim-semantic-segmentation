@@ -70,12 +70,12 @@ Sea-grass (green) predicted as reef (magenta):
 │   ├── csv_logs/, tb_logs/        # training logs (CSV and TensorBoard)
 │   ├── test_results/              # test metrics and confusion matrices
 │   └── graphs/                    # architecture graphs
-├── demo/                          # Streamlit app
+├── demo/                          # Streamlit app and weights of the final model
 ├── docs/images/                   # figures used in this README
 └── SUIM_project_presentation.pdf
 ```
 
-The dataset and the checkpoints are not included. The notebooks download the dataset from Kaggle (176 MB), and the checkpoints are on [Google Drive](https://drive.google.com/drive/folders/1s1YM4uC_9nXwhU9PR6_RcZZDXxY0dwxW?usp=drive_link).
+The dataset and the training checkpoints are not included. The notebooks download the dataset from Kaggle (176 MB), and the checkpoints are on [Google Drive](https://drive.google.com/drive/folders/1s1YM4uC_9nXwhU9PR6_RcZZDXxY0dwxW?usp=drive_link).
 
 ## Running the notebooks
 
@@ -108,18 +108,14 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .venv\Scripts\Activate.ps1
 ```
 
-Then install the dependencies (the CPU build of PyTorch is enough):
+Then install the dependencies and start the app:
 
 ```bash
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
-```
-
-Create a `demo/checkpoints` folder, download `final_checkpoint/unet_resnet50_finetuned.ckpt` (373 MB) from [Google Drive](https://drive.google.com/drive/folders/1s1YM4uC_9nXwhU9PR6_RcZZDXxY0dwxW?usp=drive_link) and place it there. Keep only one file in that folder. Then, from `demo`:
-
-```bash
 streamlit run streamlit_app.py
 ```
+
+The weights of the final model are already in `demo/weights`. To try another U-Net ResNet-50 checkpoint, download it from [Google Drive](https://drive.google.com/drive/folders/1s1YM4uC_9nXwhU9PR6_RcZZDXxY0dwxW?usp=drive_link) and place it in a `demo/checkpoints` folder, one file at a time.
 
 The app opens at http://localhost:8501. Upload an image or pick a sample to see the predicted mask, the overlay, a confidence map and the share of each class.
 
