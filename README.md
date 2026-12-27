@@ -2,6 +2,8 @@
 
 Pixel-wise segmentation of underwater scenes into 8 classes on the [SUIM dataset](https://arxiv.org/abs/2004.01241), built with PyTorch Lightning. The project compares a U-Net and a SUIM-Net, both implemented from scratch, with a U-Net using an ImageNet-pretrained ResNet-50 encoder. It also includes a Streamlit demo.
 
+**[Try the live demo](https://suim-segmentation.streamlit.app/)**: upload an underwater image or pick a sample to see the predicted mask.
+
 ![Prediction on a test image](docs/images/prediction_reef.png)
 
 ## Results
@@ -90,6 +92,8 @@ The notebooks are designed for Google Colab with a GPU.
 The training cells of `2_training.ipynb` can take up to 9 hours. You can skip them: the plots and tables are built from the saved logs. `3_evaluation.ipynb` uses the provided checkpoints and does not need the training notebook to be run first.
 
 ## Running the demo
+
+The demo is [available online](https://suim-segmentation.streamlit.app/). To run it on your computer, follow these steps.
 
 Requires Python 3.12. From the repository root:
 
